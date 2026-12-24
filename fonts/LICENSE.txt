@@ -1,0 +1,7 @@
+Fonts in this folder (latin subset, .woff2, via the Fontsource project):
+
+- Cormorant Garamond - Copyright The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+- Jost - Copyright The Jost Project Authors (github.com/indestructible-type/Jost)
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org

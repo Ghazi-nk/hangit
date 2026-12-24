@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101B33">
+<meta name="description" content="HangIT! bringt lokale Geschäfte mit freier Wandfläche und Menschen zusammen, die ihr eigenes Plakat aufhängen möchten.">
+<title>HangIT! – Freie Wand trifft Plakat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101B33'/%3E%3Crect x='7.5' y='7.5' width='49' height='49' fill='none' stroke='%23EDE8DC' stroke-opacity='.3'/%3E%3Ctext x='30' y='41' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23EDE8DC'%3EH%3C/text%3E%3Ctext x='43' y='41' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23FF4B26'%3E!%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:300;font-style:normal;font-display:swap;src:url("fonts/cormorant-garamond-300-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:300;font-style:italic;font-display:swap;src:url("fonts/cormorant-garamond-300-italic.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/cormorant-garamond-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/cormorant-garamond-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/jost-400-normal.woff2") format("woff2")}
+
+:root{
+  --c-bg:#101B33;
+  --c-ink:#EDE8DC;
+  --c-accent:#FF4B26;
+  --line:rgba(237,232,220,.22);
+  --soft:rgba(237,232,220,.74);
+  --serif:"Cormorant Garamond",Cormorant,Garamond,"Times New Roman",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --inset:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--c-bg)}
+body{background:var(--c-bg);color:var(--c-ink);font-family:var(--serif);font-weight:400;font-size:1.2rem;line-height:1.5;padding:var(--inset)}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--c-ink);outline-offset:4px}
+
+.sheet{border:1px solid var(--line);min-height:calc(100vh - 2*var(--inset));display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(1.25rem,5vw,3rem)}
+.label,.sw button,footer,.cta{font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase}
+
+/* header */
+header{width:100%;max-width:64rem;display:flex;justify-content:space-between;align-items:center;min-height:5rem}
+.mark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,1.2rem + 2.6vw,2.4rem);line-height:1;letter-spacing:.01em;text-decoration:none}
+.mark b{font-weight:500;color:var(--c-accent)}
+.sw{display:flex;align-items:center}
+.sw button{min-width:44px;min-height:44px;border:0;background:none;color:var(--soft);cursor:pointer;padding:0;transition:color .4s}
+.sw button:hover{color:var(--c-ink)}
+.sw button[aria-pressed=true]{color:var(--c-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.6em}
+.sw i{display:block;width:1px;height:12px;background:var(--line)}
+
+main{width:100%;display:flex;flex-direction:column;align-items:center}
+.rule{display:block;width:40px;height:1px;background:var(--line);margin:clamp(3rem,8vw,5.5rem) auto}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;padding-top:clamp(2.25rem,7vw,5rem)}
+.poster{display:block;width:clamp(88px,8.6vw,116px);aspect-ratio:1/1.414;border:2px solid var(--c-accent);margin-bottom:clamp(1.5rem,4vw,2.5rem)}
+.label{display:block;color:var(--soft);margin-bottom:1.25rem}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1.02;letter-spacing:-.02em;max-width:12ch;margin-bottom:1.5rem}
+h1 em{font-style:italic;font-weight:300}
+.lead{max-width:30ch;margin-bottom:1.25rem}
+.cta{display:inline-flex;align-items:center;gap:.9em;min-height:44px;padding:0;text-decoration:none;color:var(--c-ink)}
+.cta span.t{display:inline-block;padding:.45em 0 .35em;border-bottom:1px solid var(--c-accent)}
+.cta .arr{display:inline-block;width:1.6em;height:1px;background:var(--c-ink);position:relative;transition:width .5s}
+.cta .arr::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--c-ink);border-right:1px solid var(--c-ink);transform:rotate(45deg);transform-origin:center}
+.cta:hover .arr{width:2.4em}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:1fr;width:100%;max-width:56rem;justify-items:center}
+.aud article{display:flex;flex-direction:column;align-items:center;padding:0 .5rem}
+.aud .vl{display:block;width:40px;height:1px;background:var(--line);margin:clamp(2.5rem,7vw,3.5rem) 0}
+h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin-bottom:.9rem}
+.aud p,.wait p{max-width:30ch}
+
+/* waitlist */
+.wait{display:flex;flex-direction:column;align-items:center}
+.wait p{margin-bottom:1.25rem}
+
+/* contact */
+.contact p{line-height:1.7}
+.contact .brand{font-weight:500;letter-spacing:.01em}
+.contact .brand b{font-weight:500;color:var(--c-accent)}
+.contact a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .5s}
+.contact a:hover{border-bottom-color:var(--c-ink)}
+
+footer{margin-top:auto;padding:clamp(3rem,8vw,5rem) 0 2rem;color:var(--soft);text-transform:none;letter-spacing:.16em}
+
+@media(min-width:760px){
+  .aud{grid-template-columns:1fr 1px 1fr;align-items:stretch}
+  .aud .vl{width:1px;height:auto;margin:0}
+  .aud article{padding:.5rem 2.5rem}
+  .lead{max-width:38ch}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <a class="mark" href="#top" aria-label="HangIT!">HangIT<b>!</b></a>
+  <div class="sw" role="group" aria-label="Language / Sprache">
+    <button type="button" data-l="de" aria-pressed="true">DE</button>
+    <i aria-hidden="true"></i>
+    <button type="button" data-l="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <span class="poster" aria-hidden="true"></span>
+    <span class="label"><span lang="de">Start in Kürze</span><span lang="en">Launching soon</span></span>
+    <h1><span lang="de">Freie Wand <em>trifft</em> Plakat.</span><span lang="en">Free wall <em>meets</em> poster.</span></h1>
+    <p class="lead"><span lang="de">HangIT! bringt lokale Geschäfte mit freier Wandfläche und Menschen zusammen, die ihr eigenes Plakat aufhängen möchten.</span><span lang="en">HangIT! brings together local businesses with free wall space and people who want to hang their own poster.</span></p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSffu_OxDBdc96M021M4ELnX9QlG7Ji_YQrwPGABqLfE3bs0BQ/viewform" target="_blank" rel="noopener"><span class="t"><span lang="de">Zur Warteliste</span><span lang="en">Join the waitlist</span></span><span class="arr" aria-hidden="true"></span></a>
+  </section>
+
+  <span class="rule" aria-hidden="true"></span>
+
+  <section class="aud">
+    <article>
+      <h2><span lang="de">Für Geschäfte</span><span lang="en">For businesses</span></h2>
+      <p><span lang="de">Sie haben freie Wandfläche in Ihrem Geschäft? Bieten Sie sie über HangIT! an.</span><span lang="en">Do you have free wall space in your shop? With HangIT! you can offer it.</span></p>
+    </article>
+    <span class="vl" aria-hidden="true"></span>
+    <article>
+      <h2><span lang="de">Für Werbende</span><span lang="en">For advertisers</span></h2>
+      <p><span lang="de">Sie möchten Ihr eigenes Plakat aufhängen? Über HangIT! finden Sie dafür einen Platz.</span><span lang="en">Want to hang your own poster? With HangIT! you'll find a spot for it.</span></p>
+    </article>
+  </section>
+
+  <span class="rule" aria-hidden="true"></span>
+
+  <section class="wait">
+    <h2><span lang="de">Wir starten in Kürze.</span><span lang="en">We're launching soon.</span></h2>
+    <p><span lang="de">Tragen Sie sich kostenlos in die Warteliste ein. Wir melden uns persönlich bei Ihnen.</span><span lang="en">Join the waitlist for free. We'll get in touch with you personally.</span></p>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSffu_OxDBdc96M021M4ELnX9QlG7Ji_YQrwPGABqLfE3bs0BQ/viewform" target="_blank" rel="noopener"><span class="t"><span lang="de">Zur Warteliste</span><span lang="en">Join the waitlist</span></span><span class="arr" aria-hidden="true"></span></a>
+  </section>
+
+  <span class="rule" aria-hidden="true"></span>
+
+  <section class="contact" id="kontakt">
+    <h2><span lang="de">Kontakt</span><span lang="en">Contact</span></h2>
+    <p class="brand">HangIT<b>!</b> Team</p>
+    <p><a href="mailto:kontakt@hangitl.com">kontakt@hangitl.com</a></p>
+  </section>
+</main>
+<footer>© 2026 HangIT!</footer>
+</div>
+<script>
+(function(){
+var T={de:"HangIT! – Freie Wand trifft Plakat",en:"HangIT! – Free wall meets poster"},
+b=document.querySelectorAll(".sw button");
+function set(l,h){document.documentElement.lang=l;document.title=T[l];
+b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.l===l)});
+if(h)history.replaceState(null,"","#"+l)}
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.l,1)})});
+function fromHash(){var h=location.hash.slice(1);if(T[h])set(h)}
+addEventListener("hashchange",fromHash);fromHash()
+})();
+</script>
+</body>
+</html>
