@@ -76,6 +76,15 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,1.42rem + .75
 .wait{display:flex;flex-direction:column;align-items:center}
 .wait p{margin-bottom:1.25rem}
 
+button.cta{border:0;background:none;cursor:pointer}
+.modal{width:min(44rem,calc(100vw - 2rem));height:min(92vh,1200px);margin:auto;padding:0;border:1px solid var(--line);background:var(--c-bg);color:var(--c-ink)}
+.modal::backdrop{background:rgba(16,27,51,.85)}
+.modal[open]{display:flex;flex-direction:column}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:.25rem .5rem .25rem 1.25rem;border-bottom:1px solid var(--line)}
+.mhead .label{margin:0}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--c-ink);font-size:1.8rem;line-height:1;cursor:pointer}
+.modal iframe{flex:1;width:100%;border:0;background:transparent}
+
 /* contact */
 .contact p{line-height:1.7}
 .contact .brand{font-weight:500;letter-spacing:.01em}
@@ -118,7 +127,7 @@ footer{margin-top:auto;padding:clamp(3rem,8vw,5rem) 0 2rem;color:var(--soft);tex
     <span class="label"><span lang="de">Start in Kürze</span><span lang="en">Launching soon</span></span>
     <h1><span lang="de">Freie Wand <em>trifft</em> Plakat.</span><span lang="en">Free wall <em>meets</em> poster.</span></h1>
     <p class="lead"><span lang="de">HangIT! bringt lokale Geschäfte mit freier Wandfläche und Menschen zusammen, die ihr eigenes Plakat aufhängen möchten.</span><span lang="en">HangIT! brings together local businesses with free wall space and people who want to hang their own poster.</span></p>
-    <a class="cta" lang="de" href="https://airtable.com/appKm81MEhUsYrQcQ/pagu8OPCHcuFmscaZ/form" target="_blank" rel="noopener"><span class="t">Zur Warteliste</span><span class="arr" aria-hidden="true"></span></a><a class="cta" lang="en" href="https://airtable.com/appKm81MEhUsYrQcQ/pagUXm7Lgv3o5Hs2a/form" target="_blank" rel="noopener"><span class="t">Join the waitlist</span><span class="arr" aria-hidden="true"></span></a>
+    <button type="button" class="cta" data-open lang="de"><span class="t">Zur Warteliste</span><span class="arr" aria-hidden="true"></span></button><button type="button" class="cta" data-open lang="en"><span class="t">Join the waitlist</span><span class="arr" aria-hidden="true"></span></button>
   </section>
 
   <span class="rule" aria-hidden="true"></span>
@@ -140,7 +149,7 @@ footer{margin-top:auto;padding:clamp(3rem,8vw,5rem) 0 2rem;color:var(--soft);tex
   <section class="wait">
     <h2><span lang="de">Wir starten in Kürze.</span><span lang="en">We're launching soon.</span></h2>
     <p><span lang="de">Tragen Sie sich kostenlos in die Warteliste ein. Wir melden uns persönlich bei Ihnen.</span><span lang="en">Join the waitlist for free. We'll get in touch with you personally.</span></p>
-    <a class="cta" lang="de" href="https://airtable.com/appKm81MEhUsYrQcQ/pagu8OPCHcuFmscaZ/form" target="_blank" rel="noopener"><span class="t">Zur Warteliste</span><span class="arr" aria-hidden="true"></span></a><a class="cta" lang="en" href="https://airtable.com/appKm81MEhUsYrQcQ/pagUXm7Lgv3o5Hs2a/form" target="_blank" rel="noopener"><span class="t">Join the waitlist</span><span class="arr" aria-hidden="true"></span></a>
+    <button type="button" class="cta" data-open lang="de"><span class="t">Zur Warteliste</span><span class="arr" aria-hidden="true"></span></button><button type="button" class="cta" data-open lang="en"><span class="t">Join the waitlist</span><span class="arr" aria-hidden="true"></span></button>
   </section>
 
   <span class="rule" aria-hidden="true"></span>
@@ -153,6 +162,7 @@ footer{margin-top:auto;padding:clamp(3rem,8vw,5rem) 0 2rem;color:var(--soft);tex
 </main>
 <footer>© 2026 HangIT!</footer>
 </div>
+<dialog class="modal" aria-label="Warteliste / Waitlist"><div class="mhead"><span class="label"><span lang="de">Warteliste</span><span lang="en">Waitlist</span></span><button type="button" class="x" data-close aria-label="Schließen / Close">×</button></div><iframe title="HangIT! – Warteliste / Waitlist"></iframe></dialog>
 <script>
 (function(){
 var T={de:"HangIT! – Freie Wand trifft Plakat",en:"HangIT! – Free wall meets poster"},
@@ -164,6 +174,8 @@ b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.l,1)})
 function fromHash(){var h=location.hash.slice(1);if(T[h])set(h)}
 addEventListener("hashchange",fromHash);fromHash()
 })();
+
+(function(){var d=document.querySelector(".modal"),f=d.querySelector("iframe"),U={de:"https://airtable.com/embed/appKm81MEhUsYrQcQ/pagu8OPCHcuFmscaZ/form",en:"https://airtable.com/embed/appKm81MEhUsYrQcQ/pagUXm7Lgv3o5Hs2a/form"};document.querySelectorAll("[data-open]").forEach(function(x){x.addEventListener("click",function(){var u=U[document.documentElement.lang]||U.de;if(f.getAttribute("src")!==u)f.src=u;d.showModal()})});d.querySelector("[data-close]").addEventListener("click",function(){d.close()});d.addEventListener("click",function(e){if(e.target===d)d.close()})})();
 </script>
 </body>
 </html>
